@@ -9,6 +9,9 @@
 //     </div>
 //   );
 // }
+// src/app/page.js
+
+import Script from "next/script";
 import HomeClient from "./home-client";
 
 export const metadata = {
@@ -17,5 +20,29 @@ export const metadata = {
 };
 
 export default function HomePage() {
-  return <HomeClient />;
+  return (
+    <>
+      {/* Structured Data for Local Business */}
+      <Script
+        id="local-business"
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            name: "Cox's View Rent A Car",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Cox's Bazar",
+              addressCountry: "BD",
+            },
+            url: "https://cox-s-view-rent-a-car.vercel.app",
+          }),
+        }}
+      />
+      
+      {/* Client Component */}
+      <HomeClient />
+    </>
+  );
 }
