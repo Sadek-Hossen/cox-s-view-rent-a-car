@@ -1,3 +1,4 @@
+import Image from "next/image";
 import React from "react";
 
 const cardData = [
@@ -127,7 +128,9 @@ function Survice() {
           >
             {/* Image */}
             <div className="overflow-hidden rounded-lg">
-              <img
+              <Image
+                width={400}
+                height={400}
                 src={item.img}
                 alt={item.name}
                 className="w-full h-48 object-cover rounded-lg transform transition duration-500 hover:scale-110"
@@ -143,7 +146,7 @@ function Survice() {
             </p>
 
             {/* Buttons */}
-            <div className="flex justify-between mt-4">
+            <div className="flex md:gap-3 justify-between mt-4">
               <a
                 href="tel:01840882436"
                 className="

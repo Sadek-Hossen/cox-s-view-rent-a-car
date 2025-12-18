@@ -71,7 +71,10 @@ const ReviewSection = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.review || formData.rating === 0) return;
+    if (!formData.name || !formData.review || formData.rating === 0){
+      alert("Form empty")
+  return
+    } ;
     setReviews([formData, ...reviews]);
     setFormData({ name: "", review: "", rating: 0 });
   };

@@ -75,13 +75,17 @@ const ResponsiveFooter = () => {
       </div>
 
       {/* BACKGROUND IMAGES */}
-      <img
+      <Image
+      width={300}
+      height={300}
         src="https://i.ibb.co/zNk7XT4/Rectangle-97.png"
         alt="bg"
         className="absolute bottom-[20px] sm:bottom-0 left-0 right-0 z-10 rounded-b-xl"
       />
 
-      <img
+      <Image
+      width={300}
+      height={300}
         src="https://i.ibb.co/0mp2FwS/Rectangle-95.png"
         alt="bg"
         className="absolute bottom-0 left-0 right-0 z-10 rounded-b-xl"

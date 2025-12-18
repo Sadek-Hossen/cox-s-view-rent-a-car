@@ -14,8 +14,47 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Rent A Car Cox's Bazar",
-  description: "Cox's View Rent A Car",
+  title: {
+    default: "Rent A Car Cox's Bazar",
+    template: "%s | Rent A Car Cox's Bazar",
+  },
+  description: "Cox's View Rent A Car – Best car rental service in Cox's Bazar",
+  keywords: [
+    "Rent a car Cox's Bazar",
+    "Car rental Cox's Bazar",
+    "Cox's View Rent A Car",
+    "Car hire Bangladesh",
+  ],
+  metadataBase: new URL("https://cox-s-view-rent-a-car.vercel.app"),
+
+  openGraph: {
+    title: "Rent A Car Cox's Bazar",
+    description: "Best car rental service in Cox's Bazar",
+    url: "https://cox-s-view-rent-a-car.vercel.app",
+    siteName: "Cox's View Rent A Car",
+    images: [
+      {
+        url: "/og-image.jpg", // public/og-image.jpg
+        width: 1200,
+        height: 630,
+        alt: "Rent A Car Cox's Bazar",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "Rent A Car Cox's Bazar",
+    description: "Best car rental service in Cox's Bazar",
+    images: ["/og-image.jpg"],
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({ children }) {
@@ -24,10 +63,9 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-          <PageHeader />
+        <PageHeader />
         {children}
-           <FooterPage />
-
+        <FooterPage />
       </body>
     </html>
   );
